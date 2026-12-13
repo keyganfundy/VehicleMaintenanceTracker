@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · Vehicle Maintenance Tracker{% endblock %}
+{% block content %}
+<section class="page-heading compact">
+    <div>
+        <p class="eyebrow">{{ vehicle.name }}</p>
+        <h1>{{ heading }}</h1>
+        <p class="muted">{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</p>
+    </div>
+</section>
+<form class="panel form-card" method="post">
+    <div class="form-grid">
+        <label>Service type
+            <input name="service_type" required maxlength="80" value="{{ form_data.get('service_type', record.service_type if record else '') }}" placeholder="Oil change">
+        </label>
+        <label>Service date
+            <input name="service_date" required type="date" value="{{ form_data.get('service_date', record.service_date if record else '') }}">
+        </label>
+        <label>Mileage at service
+            <input name="mileage" required type="number" min="0" value="{{ form_data.get('mileage', record.mileage if record else '') }}">
+        </label>
+        <label>Cost (USD)
+            <input name="cost" required type="number" min="0" step="0.01" value="{{ form_data.get('cost', record.cost if record else '') }}">
+        </label>
+        <label class="full-width">Notes
+            <textarea name="notes" maxlength="500" rows="4" placeholder="What was done?">{{ form_data.get('notes', record.notes if record else '') }}</textarea>
+        </label>
+    </div>
+    <div class="form-actions">
+        <button class="button" type="submit">Save record</button>
+        <a class="button button-secondary" href="{{ url_for('vehicle_detail', vehicle_id=vehicle.id) }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
+

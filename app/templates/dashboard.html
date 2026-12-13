@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Vehicle Maintenance Tracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Maintenance overview</p>
+        <h1>Dashboard</h1>
+        <p class="muted">A quick view of maintenance spending across your vehicles.</p>
+    </div>
+    <a class="button" href="{{ url_for('new_vehicle') }}">Add a vehicle</a>
+</section>
+
+<section class="stats-grid" aria-label="Summary statistics">
+    <article class="stat-card"><span>Vehicles</span><strong>{{ summary.vehicle_count }}</strong></article>
+    <article class="stat-card"><span>Service records</span><strong>{{ summary.record_count }}</strong></article>
+    <article class="stat-card"><span>Total maintenance</span><strong>${{ "%.2f"|format(summary.total_cost) }}</strong></article>
+    <article class="stat-card"><span>Average service</span><strong>${{ "%.2f"|format(summary.average_cost) }}</strong></article>
+</section>
+
+<section class="chart-grid">
+    <article class="panel chart-panel">
+        <h2>Cost by vehicle</h2>
+        <p class="muted">Interactive Plotly chart; hover for exact totals.</p>
+        {{ vehicle_chart|safe }}
+    </article>
+    <article class="panel chart-panel">
+        <h2>Cost by service type</h2>
+        <p class="muted">Grouped Pandas analysis of recorded services.</p>
+        {{ service_chart|safe }}
+    </article>
+</section>
+
+<section class="panel">
+    <div class="section-heading">
+        <div>
+            <h2>Recent analysis</h2>
+            <p class="muted">Derived totals are calculated from the database each time this page loads.</p>
+        </div>
+        <a href="{{ url_for('vehicles') }}">Manage vehicles →</a>
+    </div>
+    {% if summary.monthly_cost %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Month</th><th>Maintenance cost</th></tr></thead>
+                <tbody>
+                    {% for month in summary.monthly_cost %}
+                        <tr><td>{{ month.month }}</td><td>${{ "%.2f"|format(month.total_cost) }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty-state">Add a maintenance record to see monthly analysis.</p>
+    {% endif %}
+</section>
+{% endblock %}
+

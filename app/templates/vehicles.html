@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Vehicles · Vehicle Maintenance Tracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Your garage</p>
+        <h1>Vehicles</h1>
+        <p class="muted">Create, update, inspect, and remove vehicles and their maintenance history.</p>
+    </div>
+    <a class="button" href="{{ url_for('new_vehicle') }}">Add a vehicle</a>
+</section>
+
+{% if vehicles %}
+    <div class="vehicle-grid">
+        {% for vehicle in vehicles %}
+            <article class="panel vehicle-card">
+                <div class="vehicle-icon">{{ vehicle.make[0] }}{{ vehicle.model[0] }}</div>
+                <div>
+                    <p class="eyebrow">{{ vehicle.name }}</p>
+                    <h2>{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</h2>
+                    <p class="muted">{{ "{:,}".format(vehicle.mileage) }} miles</p>
+                </div>
+                <a class="button button-secondary" href="{{ url_for('vehicle_detail', vehicle_id=vehicle.id) }}">View history</a>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <section class="panel empty-state">
+        <h2>No vehicles yet</h2>
+        <p>Add your first vehicle to start tracking maintenance.</p>
+        <a class="button" href="{{ url_for('new_vehicle') }}">Add a vehicle</a>
+    </section>
+{% endif %}
+{% endblock %}
+

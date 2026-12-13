@@ -1,0 +1,58 @@
+{
+  "vehicles": [
+    {
+      "name": "Daily Driver",
+      "make": "Toyota",
+      "model": "Camry",
+      "year": 2018,
+      "mileage": 68420,
+      "records": [
+        {
+          "service_type": "Oil change",
+          "service_date": "2026-01-18",
+          "mileage": 64200,
+          "cost": 54.99,
+          "notes": "Full synthetic oil and filter."
+        },
+        {
+          "service_type": "Brake service",
+          "service_date": "2026-04-07",
+          "mileage": 66110,
+          "cost": 385.5,
+          "notes": "Front pads and rotors replaced."
+        },
+        {
+          "service_type": "Tire rotation",
+          "service_date": "2026-08-22",
+          "mileage": 67980,
+          "cost": 29.99,
+          "notes": "Rotation and pressure check."
+        }
+      ]
+    },
+    {
+      "name": "Weekend Truck",
+      "make": "Ford",
+      "model": "Ranger",
+      "year": 2021,
+      "mileage": 32150,
+      "records": [
+        {
+          "service_type": "Oil change",
+          "service_date": "2026-02-12",
+          "mileage": 29020,
+          "cost": 67.25,
+          "notes": "Synthetic blend oil and filter."
+        },
+        {
+          "service_type": "Battery replacement",
+          "service_date": "2026-07-15",
+          "mileage": 31600,
+          "cost": 179.95,
+          "notes": "Installed a 3-year replacement battery."
+        }
+      ]
+    }
+  ]
+}
+

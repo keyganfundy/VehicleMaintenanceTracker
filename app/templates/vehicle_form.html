@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · Vehicle Maintenance Tracker{% endblock %}
+{% block content %}
+<section class="page-heading compact">
+    <div>
+        <p class="eyebrow">Vehicle details</p>
+        <h1>{{ heading }}</h1>
+    </div>
+</section>
+<form class="panel form-card" method="post">
+    <div class="form-grid">
+        <label>Vehicle name
+            <input name="name" required maxlength="80" value="{{ form_data.get('name', vehicle.name if vehicle else '') }}" placeholder="Daily Driver">
+            <span class="help">A nickname that makes this vehicle easy to recognize.</span>
+        </label>
+        <label>Make
+            <input name="make" required maxlength="50" value="{{ form_data.get('make', vehicle.make if vehicle else '') }}" placeholder="Toyota">
+        </label>
+        <label>Model
+            <input name="model" required maxlength="50" value="{{ form_data.get('model', vehicle.model if vehicle else '') }}" placeholder="Camry">
+        </label>
+        <label>Year
+            <input name="year" required type="number" min="1886" max="2100" value="{{ form_data.get('year', vehicle.year if vehicle else '') }}">
+        </label>
+        <label>Current mileage
+            <input name="mileage" required type="number" min="0" value="{{ form_data.get('mileage', vehicle.mileage if vehicle else '') }}">
+        </label>
+    </div>
+    <div class="form-actions">
+        <button class="button" type="submit">Save vehicle</button>
+        <a class="button button-secondary" href="{{ url_for('vehicle_detail', vehicle_id=vehicle.id) if vehicle else url_for('vehicles') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
+

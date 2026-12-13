@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ vehicle.name }} · Vehicle Maintenance Tracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">{{ vehicle.name }}</p>
+        <h1>{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</h1>
+        <p class="muted">Current mileage: {{ "{:,}".format(vehicle.mileage) }} miles</p>
+    </div>
+    <div class="button-row">
+        <a class="button button-secondary" href="{{ url_for('edit_vehicle', vehicle_id=vehicle.id) }}">Edit vehicle</a>
+        <form method="post" action="{{ url_for('delete_vehicle', vehicle_id=vehicle.id) }}">
+            <button class="button button-danger" type="submit">Delete vehicle</button>
+        </form>
+    </div>
+</section>
+<section class="panel">
+    <div class="section-heading">
+        <div>
+            <h2>Maintenance history</h2>
+            <p class="muted">Every record is stored persistently in the SQLite database.</p>
+        </div>
+        <a class="button button-small" href="{{ url_for('new_record', vehicle_id=vehicle.id) }}">Add record</a>
+    </div>
+    {% if records %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Date</th><th>Service</th><th>Mileage</th><th>Cost</th><th>Notes</th><th></th></tr></thead>
+                <tbody>
+                    {% for record in records %}
+                        <tr>
+                            <td>{{ record.service_date }}</td>
+                            <td><strong>{{ record.service_type }}</strong></td>
+                            <td>{{ "{:,}".format(record.mileage) }}</td>
+                            <td>${{ "%.2f"|format(record.cost) }}</td>
+                            <td>{{ record.notes or "—" }}</td>
+                            <td class="table-actions">
+                                <a href="{{ url_for('edit_record', record_id=record.id) }}">Edit</a>
+                                <form method="post" action="{{ url_for('delete_record', record_id=record.id) }}">
+                                    <button class="link-button danger-text" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty-state">No maintenance records yet. Add the first service event for this vehicle.</p>
+    {% endif %}
+</section>
+{% endblock %}
+

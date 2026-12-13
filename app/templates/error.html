@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Vehicle Maintenance Tracker{% endblock %}
+{% block content %}
+<section class="panel empty-state error-state">
+    <p class="eyebrow">Error {{ code }}</p>
+    <h1>{{ message }}</h1>
+    <a class="button" href="{{ url_for('dashboard') }}">Return to dashboard</a>
+</section>
+{% endblock %}
+
